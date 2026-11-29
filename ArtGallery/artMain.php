@@ -264,7 +264,7 @@ $sortChanged = !($state['sort'] == 'added' && $state['dir'] == 'desc');
    <title>Art Gallery</title>
    <link href="semantic/semantic.css" rel="stylesheet">
    <link href="css/theme.css" rel="stylesheet">
-   <link href="css/effects.css" rel="stylesheet">
+   <link href="css/effects.css?v=<?php echo filemtime("css/effects.css"); ?>" rel="stylesheet">
    <link href="css/search.css?v=<?php echo filemtime("css/search.css"); ?>" rel="stylesheet">
 </head>
 <body>

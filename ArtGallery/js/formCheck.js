@@ -2,7 +2,7 @@
 //the server checks everything again, this just warns sooner
 (function () {
    var thisYear = new Date().getFullYear();
-   var maxUploadBytes = 2 * 1024 * 1024;
+   var maxUploadBytes = 10 * 1024 * 1024;
 
    //the label text starts each message
    function labelOf(input) {
@@ -26,7 +26,7 @@
          var file = input.files[0];
          if (!/\.jpe?g$/i.test(file.name)) return 'Only .jpg pictures can be uploaded.';
          if (file.size === 0) return 'That file is empty.';
-         if (file.size > maxUploadBytes) return 'The picture is too big. The limit is 2 MB.';
+         if (file.size > maxUploadBytes) return 'The picture is too big. The limit is 10 MB.';
       }
 
       if (value === '') return '';

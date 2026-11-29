@@ -1,7 +1,8 @@
 <?php
 //follows the security tips from the Upload.php example in the www slides
 
-define('MAX_UPLOAD_BYTES', 2 * 1024 * 1024);
+//10 MB so full size phone and ipad photos fit
+define('MAX_UPLOAD_BYTES', 10 * 1024 * 1024);
 
 function uploadWasSent($field) {
    return isset($_FILES[$field]) && $_FILES[$field]['error'] != UPLOAD_ERR_NO_FILE;
@@ -20,13 +21,13 @@ function checkUpload($field) {
    $file = $_FILES[$field];
 
    if ($file['error'] == UPLOAD_ERR_INI_SIZE || $file['error'] == UPLOAD_ERR_FORM_SIZE)
-      return 'The picture is too big. The limit is 2 MB.';
+      return 'The picture is too big. The limit is 10 MB.';
    if ($file['error'] != UPLOAD_ERR_OK)
       return 'The picture did not upload (error ' . $file['error'] . '). Please try again.';
    if ($file['size'] == 0)
       return 'The picture file is empty.';
    if ($file['size'] > MAX_UPLOAD_BYTES)
-      return 'The picture is too big. The limit is 2 MB.';
+      return 'The picture is too big. The limit is 10 MB.';
 
    $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
    if ($extension != 'jpg' && $extension != 'jpeg')
