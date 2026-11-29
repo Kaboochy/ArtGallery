@@ -129,4 +129,34 @@ function getArtist($id) {
       die( $e->getMessage() );
    }
 }
+
+function countArtistPaintings($id) {
+   try {
+      $pdo = new PDO(DBCONNSTRING,DBUSER,DBPASS);
+      $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+      $statement = $pdo->prepare('select count(*) from Paintings where ArtistID=:id');
+      $statement->bindValue(':id', (int)$id, PDO::PARAM_INT);
+      $statement->execute();
+      $count = (int)$statement->fetchColumn();
+      $pdo = null;
+      return $count;
+   }
+   catch (PDOException $e) {
+      die( $e->getMessage() );
+   }
+}
+
+function deleteArtist($id) {
+   try {
+      $pdo = new PDO(DBCONNSTRING,DBUSER,DBPASS);
+      $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+      $statement = $pdo->prepare('delete from Artists where ArtistID=:id');
+      $statement->bindValue(':id', (int)$id, PDO::PARAM_INT);
+      $statement->execute();
+      $pdo = null;
+   }
+   catch (PDOException $e) {
+      die( $e->getMessage() );
+   }
+}
 ?>

@@ -1,9 +1,11 @@
 # Art Gallery – Selenium Test Cases
 
-157 tests in 13 suites of the Selenium IDE project `artGallery.side` (plus suite 14 Clean Up).
+<mark>161 tests</mark> in 13 suites of the Selenium IDE project `artGallery.side` (plus suite 14 Clean Up).
 Each test checks one thing that no other test checks:
 - a **client** test checks a rule in the browser (formCheck.js, task 7a), and each browser rule is tested once
 - a **server** test sends the form straight to PHP to check the server's own rule (task 7b)
+
+<mark>**Where the status comes from (November 28, 2026):** suites 7–10 were re-run after the Task 3 fixes and pass (TC-ART-14 and TC-ART-20 fail only in the command-line runner and passed in Selenium IDE). For the other suites the marks below are from before the fixes. Ryan's Selenium IDE run in testResults.txt also had failures in suites 2, 3, 4, 11, 12 and 13, most of them from the variables-inside-quotes problem (see README). After the fix, the command-line re-run passes the Register, My Profile, Roles and Admin user tests. Run every suite in Selenium IDE once more to confirm.</mark>
 
 **Status** from the last run in Firefox:
 
@@ -171,7 +173,7 @@ Tests that add data only touch throwaway records named **Selenium Test…** / **
 | TC-EDITP-08 | Upload a new picture | Saved under the painting's own image name | ✅ |
 | TC-EDITP-09 | Painting that doesn't exist | "That painting could not be found." | ✅ |
 
-## 10. Add Artist, Edit Artist, Artists page — suite **10 Artists**
+## 10. Add Artist, Edit Artist, <mark>Delete Artist</mark>, Artists page — suite **10 Artists**
 
 | ID | Test | Expected result | Status |
 |---|---|---|---|
@@ -195,6 +197,10 @@ Tests that add data only touch throwaway records named **Selenium Test…** / **
 | TC-ART-18 | Pick a name in the find box | Opens the artist right away | ✅ |
 | TC-ART-19 | Artist list | Every artist is listed (same number as the admin page, no 30 limit) | ✅ |
 | TC-ART-20 | Click a name in the list | Their heading and paintings show | ✅ |
+| <mark>TC-ART-21</mark> | <mark>Delete artist, then Cancel</mark> | <mark>Popup "Delete this artist?", artist still there</mark> | <mark>✅</mark> |
+| <mark>TC-ART-22</mark> | <mark>Delete artist, then OK</mark> | <mark>"The artist was deleted.", gone from the list, their page says "That artist could not be found."</mark> | <mark>✅</mark> |
+| <mark>TC-ART-23</mark> | <mark>Server: delete an artist who has paintings</mark> | <mark>"…so they cannot be deleted.", artist and paintings still there</mark> | <mark>✅</mark> |
+| <mark>TC-ART-24</mark> | <mark>User sends a delete artist form by hand</mark> | <mark>"Only staff (admins) can do that.", artist still there</mark> | <mark>✅</mark> |
 
 ## 11. Admin page — suite **11 Admin Page**
 

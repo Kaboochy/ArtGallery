@@ -8,7 +8,7 @@ Every test and what it checks is listed in [testCases.md](testCases.md).
 
 | File | What it is |
 |---|---|
-| `artGallery.side` | The Selenium IDE project: 158 tests in 14 suites (one test per TC ID in testCases.md, plus Clean Up) |
+| `artGallery.side` | The Selenium IDE project: <mark>162 tests</mark> in 14 suites (one test per TC ID in testCases.md, plus Clean Up) |
 | `testCases.md` | All test cases: ID, what is checked, expected result, status |
 
 ## Before running
@@ -38,13 +38,17 @@ Run **14 Clean Up** last. It deletes any test accounts and test paintings that a
 - Phone and tablet tests show the page in a frame that is 390 px or 820 px wide.
 - Tests make their own throwaway data through the site (**Selenium Test …** paintings,
   **seleniumtest…** accounts) and delete it at the end, like Add Book / Delete Book in the lab.
+- <mark>A variable inside quotes in `executeScript` does not work: the IDE swaps `${stamp}` for the text
+  `arguments[0]`, so `'Selenium Test ${stamp}'` becomes "Selenium Test arguments[0]". Write it outside the
+  quotes instead: `'Selenium Test ' + ${stamp}`. Inside a nested function (like `.then(function (picture) {…})`),
+  copy it first: `var stamp = ${stamp};`.</mark>
 
-The site can't delete artists or picture files, so each full run leaves a few artists named
-**Zz Seleniumtest…** and a few **seleniumtest….jpg** files in `images/art/works/square-medium`.
-Don't commit those pictures. To tidy up, delete the `seleniumtest….jpg` files from that folder, and in
-phpMyAdmin run `delete from Artists where LastName like 'Seleniumtest%';` on the `art` database.
+<mark>**14 Clean Up** also deletes the **Zz Seleniumtest…** artists, using the new Delete artist button.</mark>
+The site can't delete picture files, so each full run leaves a few **seleniumtest….jpg** files in
+`images/art/works/square-medium`. Don't commit those pictures. To tidy up, delete the `seleniumtest….jpg`
+files from that folder.
 
 ## Known failures (problems in the site, not the tests)
 
-- **TC-PAGE-09** – the login page has no tab bar.
+- <mark>~~**TC-PAGE-09** – the login page has no tab bar.~~ Fixed: the tab bar is back on artLogin.php.</mark>
 - **TC-RESP-04** – the Artworks page is a little wider than a phone screen.

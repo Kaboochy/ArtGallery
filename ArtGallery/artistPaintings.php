@@ -7,6 +7,26 @@ require_once('artistHelpers.php');
 
 require_once('combobox.php');
 
+if (isset($_POST['deleteArtist']) && isset($_POST['artistId'])) {
+   if (!isAdmin()) {
+      header('Location: artMain.php?notAllowed=yes');
+      exit;
+   }
+   $deleteId = (int)$_POST['artistId'];
+   if (!getArtist($deleteId)) {
+      header('Location: artistPaintings.php?id=' . $deleteId);
+      exit;
+   }
+   $paintingCount = countArtistPaintings($deleteId);
+   if ($paintingCount > 0) {
+      header('Location: artistPaintings.php?id=' . $deleteId . '&hasPaintings=' . $paintingCount);
+      exit;
+   }
+   deleteArtist($deleteId);
+   header('Location: artistPaintings.php?deleted=yes');
+   exit;
+}
+
 //the find box sends a name, turn it into an id and jump to that artist
 $notFound = '';
 if (isset($_GET['artist']) && trim($_GET['artist']) != '') {
@@ -110,6 +130,12 @@ function outputSinglePainting($row) {
       <?php if (isset($_GET['updated'])) { ?>
          <div class="ui positive message">The changes to this artist were saved.</div>
       <?php } ?>
+      <?php if (isset($_GET['deleted'])) { ?>
+         <div class="ui positive message">The artist was deleted.</div>
+      <?php } ?>
+      <?php if (isset($_GET['hasPaintings'])) { ?>
+         <div class="ui negative message">This artist still has <?php echo (int)$_GET['hasPaintings']; ?> painting(s), so they cannot be deleted. Delete their paintings first.</div>
+      <?php } ?>
 
       <?php if ($notFound != '') { ?>
          <div class="ui warning message">No artist named <?php echo htmlspecialchars($notFound); ?> was found.
@@ -158,6 +184,10 @@ function outputSinglePainting($row) {
                     <?php } ?>
                     <?php if (isAdmin()) { ?>
                        <a class="ui primary button" href="editArtist.php?id=<?php echo $artist['ArtistID']; ?>">Edit artist</a>
+                       <form class="delete-artist-form" method="post" action="artistPaintings.php" onsubmit="return confirm('Delete this artist?');">
+                          <input type="hidden" name="artistId" value="<?php echo $artist['ArtistID']; ?>">
+                          <input class="ui red basic button" type="submit" name="deleteArtist" value="Delete artist">
+                       </form>
                     <?php } ?>
                  </div>
               <?php } else if ($id > 0) { ?>
