@@ -62,7 +62,7 @@ function outputDetail($label, $value) {
    <title>Art Gallery</title>
    <link href="semantic/semantic.css" rel="stylesheet">
    <link href="css/theme.css" rel="stylesheet">
-   <link href="css/effects.css" rel="stylesheet">
+   <link href="css/effects.css?v=<?php echo filemtime("css/effects.css"); ?>" rel="stylesheet">
 </head>
 <body>
    <main class="ui container">

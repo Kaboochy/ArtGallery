@@ -1,0 +1,3558 @@
+{
+  "id": "e31b744d-6c00-4340-811c-5ca6b0fdbd0e",
+  "version": "2.0",
+  "name": "Art Gallery",
+  "url": "http://localhost",
+  "tests": [
+    {
+      "id": "96d8cbf4-3db6-491b-8896-2e9529fb1b27",
+      "name": "TC-01 Log In and Log Out",
+      "commands": [
+        {
+          "id": "8d09a844-267a-4289-b75b-dc8fabb1e40c",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2f8e04f-c4c6-4680-8e79-ab9a0f7bf2ef",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9c482807-099e-4193-91aa-e1fa79f885d8",
+          "comment": "Wrong password first",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "af88dfea-2183-4610-8ae4-e9dd20ace971",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1e3eb3d4-968e-4c9d-a87e-a9d560bd81f6",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7bbc5576-c2fb-44bc-87ad-cf3e858b3900",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d9531737-193c-437d-a293-6ee82511e9ae",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'wrongpass';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e342d4bd-b8b7-403d-966c-b8b3769ba7bd",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "faaa1193-f468-4e83-ab86-59bb41dd7a4c",
+          "comment": "The site says the login is wrong",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'Invalid user ID or password.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "2c15403f-21f2-4056-b555-b79a72f25cb2",
+          "comment": "Log in as user1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a1a8bf1c-9097-4060-92cf-113cc6361d13",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "29859f39-f85b-4139-af20-a2ac8585f263",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fb3cd512-0f9b-4dd2-a32e-cb851bce8ddc",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ee6be7ae-3466-4f4e-ab1c-297e332b4d81",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f11aa65b-3605-45ad-b53f-4c3999fa4c67",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ae227f9f-6660-4c6d-b5c0-61311b3e7ccc",
+          "comment": "Tab bar says Logged in as user1 (admin)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "b526d827-050b-4b72-916c-a0e21947a00b",
+          "comment": "An admin lands on the admin page",
+          "command": "executeScript",
+          "target": "return location.href.indexOf('admin.php') > -1;",
+          "targets": [],
+          "value": "onPage"
+        },
+        {
+          "id": "0c050e80-ffe1-45e1-951a-ac6ef1e730a1",
+          "comment": "",
+          "command": "verify",
+          "target": "onPage",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "d7ce588b-ceb2-4d65-8631-c3693bd35027",
+          "comment": "Log out",
+          "command": "click",
+          "target": "css=a[href=\"logout.php\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d24a9bd5-a244-45a9-87cd-18cab38885da",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'You have been logged out.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "12951fde-8419-4b9f-a5e2-14c87bd1ea06",
+          "comment": "Nobody is logged in",
+          "command": "verifyElementNotPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as ')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "36d8b6ed-b5dc-4e08-96a4-de6b736294cc",
+          "comment": "Log in as client1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "763d674a-1919-44df-b28a-abcb17cc21d2",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d503d1e9-055d-42fc-be1b-11983ef1b5d7",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'client1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "940e47bb-58e5-445d-a6e2-11506052bdde",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f2293434-a56d-465b-8faa-4995a85bef8d",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'client1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eac13c74-18fe-4d1b-8090-e688c265b666",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "99e25d34-a2ae-4f50-8399-804491dece4e",
+          "comment": "Tab bar says Logged in as client1",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as client1')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "5bd1938f-2693-41cb-a543-9bbf79d70974",
+          "comment": "A normal user has no (admin) after the name",
+          "command": "verifyElementNotPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as client1 (admin)')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2c25b44c-981a-42c0-90b7-1f96ff7aea4e",
+          "comment": "A normal user lands on the Artworks page",
+          "command": "executeScript",
+          "target": "return location.href.indexOf('artMain.php') > -1;",
+          "targets": [],
+          "value": "onPage"
+        },
+        {
+          "id": "a5d7178c-b5ad-4b92-a1d5-3b561b3d4db0",
+          "comment": "",
+          "command": "verify",
+          "target": "onPage",
+          "targets": [],
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "id": "d4e14bd1-3710-44d8-83d5-bfbb87b035ce",
+      "name": "TC-02 Register and Edit Profile",
+      "commands": [
+        {
+          "id": "c5ade06b-03b4-4404-925c-8402f256325d",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69bb3e0a-5735-4c5e-8f63-6eaa12ab605d",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5d73aa79-7505-411b-921b-1f4095250d7a",
+          "comment": "Make a new account",
+          "command": "open",
+          "target": "/artwork/register.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dee901be-d99a-41a5-a13c-7cfb31b7809c",
+          "comment": "A number that is different every run, so names never clash",
+          "command": "executeScript",
+          "target": "return String(Date.now()).slice(-8);",
+          "targets": [],
+          "value": "stamp"
+        },
+        {
+          "id": "f9f14c2a-78f6-491c-9f1a-cc68db47c9bc",
+          "comment": "The throwaway user ID",
+          "command": "executeScript",
+          "target": "return 'seleniumtest' + ${stamp};",
+          "targets": [],
+          "value": "user"
+        },
+        {
+          "id": "5cae4af0-805c-4524-a040-b1251a7383fb",
+          "comment": "",
+          "command": "click",
+          "target": "name=forename",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "537240c0-b217-4473-8450-d4cdb073aedd",
+          "comment": "Fill in forename (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('forename')[0].value = 'Selenium';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fe9320a0-9884-497c-835f-1e3807a67c65",
+          "comment": "",
+          "command": "click",
+          "target": "name=surname",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ba618457-31d4-4ee7-830d-c8a75c1c8284",
+          "comment": "Fill in surname (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('surname')[0].value = 'Tester';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "103155d5-f9fa-4316-a129-ecb2abf9567b",
+          "comment": "",
+          "command": "click",
+          "target": "name=username",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d173ac82-b01d-48c6-82d0-19be9a1393b3",
+          "comment": "Fill in username (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('username')[0].value = ${user};",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0c56a157-c9e2-42bf-b035-032f7e1e4821",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d47c490b-b36e-4dab-9dd2-8c9355f338fb",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'secret123';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "efa1d0df-17a4-403d-b4eb-a3d8bfe40c01",
+          "comment": "",
+          "command": "click",
+          "target": "name=confirm",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5752e456-8769-4c40-879d-b4cd3c629151",
+          "comment": "Fill in confirm (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('confirm')[0].value = 'secret123';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "928431f4-37d5-4343-8e55-dcb730882ba2",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"register\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eda3ce62-b89f-4810-88b4-065e68535e81",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'Welcome to the gallery!')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "42d1598d-5c2e-406d-989c-be681ac06518",
+          "comment": "The new account is logged in straight away",
+          "command": "verifyElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as ${user}')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "db343523-21c2-45e6-9451-db7b508df6f4",
+          "comment": "It is a normal member, not an admin",
+          "command": "verifyElementPresent",
+          "target": "xpath=//td[normalize-space(.)='Registered member']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9958c050-629c-411f-88e4-7fb3a361c77b",
+          "comment": "Edit the profile",
+          "command": "open",
+          "target": "/artwork/profile.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ccd0c3a6-7adf-4b7c-b168-1a4253f5995d",
+          "comment": "",
+          "command": "click",
+          "target": "name=bio",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9c26848e-efe9-4fbf-8540-9bc0ba6851d7",
+          "comment": "Fill in bio (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('bio')[0].value = 'I love the Impressionists.';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8672307a-a189-452c-90a7-f45aad6992f7",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"saveProfile\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "43753768-17b9-4dae-bea8-069872984334",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'Your profile was saved.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "83ef5377-c0a2-41b0-80b9-495bdd3112d1",
+          "comment": "The new About me shows",
+          "command": "verifyElementPresent",
+          "target": "xpath=//tr[td[1][normalize-space(.)='About me']]/td[2][normalize-space(.)='I love the Impressionists.']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "6a8e1723-0988-4361-a9d8-81f5b537cafc",
+      "name": "TC-03 Visitors Are Kept Out of Admin Pages",
+      "commands": [
+        {
+          "id": "d3f2a196-2352-4d79-bad3-868dd698443d",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "143c584c-c6ac-417e-af62-71cabda2ab14",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f2947076-4933-48cc-8659-51050592c5de",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/artMain.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3fcfa6ee-acda-40d6-b498-363441a343ad",
+          "comment": "A visitor only sees the public tabs",
+          "command": "executeScript",
+          "target": "return Array.prototype.map.call(document.querySelectorAll('.pointing.menu a.item'), function (a) { return a.textContent.trim(); }).join(', ');",
+          "targets": [],
+          "value": "tabs"
+        },
+        {
+          "id": "4d71c7c3-c06f-44ce-b244-c01ca6038ab1",
+          "comment": "",
+          "command": "verify",
+          "target": "tabs",
+          "targets": [],
+          "value": "Artworks, Artists, Galleries, Genres, Log in, Register"
+        },
+        {
+          "id": "f47db758-7d9d-475c-b4b4-ef1a4e7d0742",
+          "comment": "No Edit or Delete buttons on the cards",
+          "command": "verifyElementNotPresent",
+          "target": "css=.card .admin-buttons",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "15b2460e-0648-40db-aad9-30e4bd0272f0",
+          "comment": "Try to open an admin page",
+          "command": "open",
+          "target": "/artwork/addPainting.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7805e4f0-1cb7-4ce8-844e-4b912961396e",
+          "comment": "The visitor is sent to the login page",
+          "command": "executeScript",
+          "target": "return location.href.indexOf('artLogin.php?needLogin=yes') > -1;",
+          "targets": [],
+          "value": "onPage"
+        },
+        {
+          "id": "ff44911b-adb3-41ed-838d-ab711216779a",
+          "comment": "",
+          "command": "verify",
+          "target": "onPage",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "83b40665-4ccf-4a88-a73c-0fa5cdd9ba25",
+          "comment": "Try the admin page too",
+          "command": "open",
+          "target": "/artwork/admin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "33e835ce-0d67-4c8d-8969-566d7f7e4f4c",
+          "comment": "Sent to the login page again",
+          "command": "executeScript",
+          "target": "return location.href.indexOf('artLogin.php?needLogin=yes') > -1;",
+          "targets": [],
+          "value": "onPage"
+        },
+        {
+          "id": "df27ac6d-8139-4e19-9886-ade6467fcc4a",
+          "comment": "",
+          "command": "verify",
+          "target": "onPage",
+          "targets": [],
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "id": "9cf579f3-35f1-4406-a708-48b829bd7e46",
+      "name": "TC-04 Browse, Sort and View a Painting",
+      "commands": [
+        {
+          "id": "c64b81c2-4e1e-4d67-9de2-acb65b504a74",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cf84f927-be72-4e34-a2f6-01e7b6c31bdb",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "560d747b-fabc-403a-957c-040e8c8d9e83",
+          "comment": "The Artworks page",
+          "command": "open",
+          "target": "/artwork/artMain.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "90a92bdc-e9fa-45de-9c8d-c9eb4c8225cd",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "xpath=//div[contains(@class,'cards')]//div[contains(@class,'content')]/*[contains(@class,'header')]",
+          "targets": [],
+          "value": "cards"
+        },
+        {
+          "id": "27c8e53f-bbaf-46b5-8462-634b57adc033",
+          "comment": "20 paintings on a page",
+          "command": "verify",
+          "target": "cards",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "60d3fa7b-4f72-4db5-916d-26fc0a0cb79f",
+          "comment": "Go to the next page",
+          "command": "click",
+          "target": "css=a[aria-label=\"Next page\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "39153990-d9fe-4c65-9ebd-527da694142e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=.cards .card",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "e51308c3-5891-477f-843d-07241de0e8f3",
+          "comment": "The address has page=2 in it",
+          "command": "executeScript",
+          "target": "return location.href.indexOf('page=2') > -1;",
+          "targets": [],
+          "value": "onPage"
+        },
+        {
+          "id": "b2e8a5f2-cdf6-4cc3-bd3d-c0c74dff07b6",
+          "comment": "",
+          "command": "verify",
+          "target": "onPage",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "eacec8c2-ec8d-4d37-807d-dae93d489929",
+          "comment": "Open the sort options",
+          "command": "click",
+          "target": "css=button.slideButton",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "52d1a354-10af-408b-9fd3-dd28fcfbbdf6",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=sortForm",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "5678dd9f-ba13-469e-abce-59a1e7080f19",
+          "comment": "Sort by title",
+          "command": "executeScript",
+          "target": "document.getElementById('sortKey').value = 'title';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ab1981ed-b2ca-485d-883b-91b1e3a55b0a",
+          "comment": "Ascending",
+          "command": "click",
+          "target": "css=#sortForm button[value=\"asc\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "10cdab3f-5977-46c6-b587-9914fb1d77cc",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=.cards .card",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "32578364-8b22-4774-964d-025dffa8d82b",
+          "comment": "The titles are in A-Z order",
+          "command": "executeScript",
+          "target": "function key(t) { return t.normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase(); } var t = Array.prototype.map.call(document.querySelectorAll('.cards .card .content .header'), function (e) { return key(e.textContent.trim()); }); for (var i = 1; i < t.length; i++) { if (t[i - 1] > t[i]) return false; } return t.length > 0;",
+          "targets": [],
+          "value": "ok"
+        },
+        {
+          "id": "dda1cc1b-83af-4d5a-8b9c-48ec40e3d8e7",
+          "comment": "",
+          "command": "verify",
+          "target": "ok",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "1b0aae2b-7241-49ca-8fa0-4d983b84d93c",
+          "comment": "Remember the first title",
+          "command": "executeScript",
+          "target": "sessionStorage.setItem('cardTitle', document.querySelector('.cards .card .content .header').textContent.trim());",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1ee6852d-7ff5-4f63-bad7-b1405e916556",
+          "comment": "Open the first painting",
+          "command": "click",
+          "target": "css=.cards .card .content a.header",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e120ee0b-f5b7-4f63-b868-96575a464a75",
+          "comment": "The painting page with its details",
+          "command": "waitForElementPresent",
+          "target": "css=.ui.definition.table",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "b9fbd42c-8dff-4f0b-950b-0174e30703da",
+          "comment": "It is the painting that was clicked",
+          "command": "executeScript",
+          "target": "return document.querySelector('h1').textContent.trim() == sessionStorage.getItem('cardTitle');",
+          "targets": [],
+          "value": "ok"
+        },
+        {
+          "id": "4b9f5f97-c374-4005-9b48-bb056f72fa1d",
+          "comment": "",
+          "command": "verify",
+          "target": "ok",
+          "targets": [],
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "id": "9368f9d2-b3de-4779-9a3b-e7546a27e22a",
+      "name": "TC-05 Search",
+      "commands": [
+        {
+          "id": "8f7de498-0c55-4f35-9345-cc8bdd9c6541",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "17ad8f58-8593-4dbc-9484-e0ad24d1d86d",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "786d30d7-bd5e-4e23-9d00-1a08f41f8455",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/artMain.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3ac90707-953b-43c2-ae5b-f224741d1027",
+          "comment": "Search in titles",
+          "command": "executeScript",
+          "target": "var box = document.getElementsByName('field')[0]; box.value = 'title'; box.dispatchEvent(new Event('change', {bubbles: true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8300c67f-4c3e-4767-a0a4-ef1be327a74f",
+          "comment": "",
+          "command": "click",
+          "target": "css=#searchBox",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9e7d56e3-bdf8-4312-a738-bd90cf8537d2",
+          "comment": "Type starry in the search box",
+          "command": "executeScript",
+          "target": "var box = document.querySelector('#searchBox'); box.value = 'starry'; box.dispatchEvent(new Event('input', {bubbles: true}));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2264b68c-eb95-49d0-ad30-0e51aa1b4712",
+          "comment": "Suggestions show up while typing",
+          "command": "waitForElementPresent",
+          "target": "css=#suggestList li",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "bc9b3d0a-1e3e-4594-a361-43219d864efc",
+          "comment": "The Starry Night is suggested",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[@id='suggestList']//*[contains(@class,'suggest-text')][contains(., 'Starry Night')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "59aec533-dab7-40ff-85df-67710b77d6cd",
+          "comment": "Pick the first suggestion",
+          "command": "mouseDown",
+          "target": "css=#suggestList li",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d0504086-b80b-43a2-835c-cba17c1f51dc",
+          "comment": "It opens The Starry Night",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[contains(., 'Starry Night')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "b79cfd6f-5e7c-420f-81e1-0a5f4e540f16",
+          "comment": "Search the artists for Monet",
+          "command": "open",
+          "target": "/artwork/artMain.php?field=artist&q=Monet",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3b15712d-f2a9-4770-96db-f0c222a80603",
+          "comment": "Every painting found is by Monet",
+          "command": "executeScript",
+          "target": "var a = Array.prototype.map.call(document.querySelectorAll('.cards .card .content .meta'), function (e) { return e.textContent.trim(); }); return a.length > 0 && a.every(function (x) { return x.indexOf('Monet') > -1; });",
+          "targets": [],
+          "value": "ok"
+        },
+        {
+          "id": "a915de72-9737-4862-bf47-7e27b41e0d6d",
+          "comment": "",
+          "command": "verify",
+          "target": "ok",
+          "targets": [],
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "id": "8466c03c-08bf-465f-a970-8d9932bbd8fd",
+      "name": "TC-06 Add a Painting",
+      "commands": [
+        {
+          "id": "a8de9692-e7f0-40a0-8f88-cd41d647e13d",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4120bd49-18be-4653-ae71-bb5e30c1b411",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f727da60-a319-4e91-83a4-968b5f99f273",
+          "comment": "Log in as user1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d14e46a3-695a-4b8b-bece-df7cf70f414f",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "731bd821-36a1-4873-a5e8-0a97a24567ad",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fdc1e76f-edd5-4d1e-be80-ee2129f57a3e",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cdbd2556-4f1f-45d8-a6ec-4446b58888c1",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "294ca33b-8fa3-4478-bbfb-eefbf47da1e1",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4798f5c3-1e9f-4d9f-b430-1b084b186b72",
+          "comment": "Tab bar says Logged in as user1 (admin)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "2b379644-ac64-43f9-9ac0-c34f37a4f4d3",
+          "comment": "A number that is different every run, so names never clash",
+          "command": "executeScript",
+          "target": "return String(Date.now()).slice(-8);",
+          "targets": [],
+          "value": "stamp"
+        },
+        {
+          "id": "8cdc9cb3-2d50-4f4c-b3c6-7246e4f435cd",
+          "comment": "Add a painting with an uploaded picture",
+          "command": "open",
+          "target": "/artwork/addPainting.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aaecfbbe-0623-4bbc-9bec-6963debb6d64",
+          "comment": "",
+          "command": "click",
+          "target": "name=title",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "92998d18-4aa7-4d4c-9650-a3a322808504",
+          "comment": "Fill in title (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('title')[0].value = 'Selenium Test ' + ${stamp};",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5a696c3a-056e-443e-953d-bcfb288b92d1",
+          "comment": "Fill in artistName (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('artistName')[0].value = 'Vincent Van Gogh';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1fc3d342-f5e4-410d-9bbd-dd6f6fd3b9d9",
+          "comment": "",
+          "command": "click",
+          "target": "name=year",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0cdc582c-69c9-4d90-b10d-8e8d9d391207",
+          "comment": "Fill in year (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('year')[0].value = '1889';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d028921d-53b2-48ed-8b4f-7562e884bffd",
+          "comment": "Put a real .jpg named seleniumtest${stamp}.jpg in the upload box (the IDE cannot use the file picker)",
+          "command": "executeAsyncScript",
+          "target": "var stamp = ${stamp}; return fetch('images/art/works/square-medium/001050.jpg').then(function (r) { return r.blob(); }).then(function (picture) { var files = new DataTransfer(); files.items.add(new File([picture], 'seleniumtest' + stamp + '.jpg', {type: 'image/jpeg'})); document.getElementsByName('imageFile')[0].files = files.files; return true; });",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "71a3adb7-ac96-4886-9777-c978f6772f8a",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"add\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d60b2f44-64e8-448c-be36-581329e3696e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The new painting was added.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "1080ddc2-8ea0-4008-9c5d-5f00c2502813",
+          "comment": "The new painting is the first card",
+          "command": "verifyElementPresent",
+          "target": "xpath=(//div[contains(@class,'cards')]//a[contains(@class,'header')])[1][normalize-space(.)='Selenium Test ${stamp}']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7eb78aa5-0f25-48c3-a189-9648382de4d3",
+          "comment": "The card shows the uploaded picture",
+          "command": "verifyElementPresent",
+          "target": "xpath=(//div[contains(@class,'cards')]//img)[1][contains(@src,'seleniumtest${stamp}.jpg')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "2b0714c6-e186-42e7-aabd-a0b548f3a0d6",
+      "name": "TC-07 Edit a Painting",
+      "commands": [
+        {
+          "id": "13d840e4-3b77-4cf3-9a64-68e65874a522",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "53f4d456-e6d3-40be-8c6c-de4e9cf40b94",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "283cdc80-b05c-41bf-b70a-75d231e919f5",
+          "comment": "Log in as user1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d3087919-97b0-4861-bd7f-63e811226909",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9ce97cb8-57e0-4208-acd0-2d14b35eb8b4",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "252debd6-ab60-421b-a8e2-4484aef76ef9",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "845d5e37-d373-4936-8963-ffe848001c1e",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a645291d-d302-462a-b055-1e8abc7572f6",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "36a154b9-f032-4ae4-a80a-dd5724009054",
+          "comment": "Tab bar says Logged in as user1 (admin)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "5284c6c9-ffb9-4f27-82dd-ff88779d54c5",
+          "comment": "Find a test painting",
+          "command": "open",
+          "target": "/artwork/artMain.php?field=title&q=Selenium%20Test",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e5b81604-0b47-497b-8d13-2b251e144166",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "xpath=//div[contains(@class,'cards')]//input[@value='Delete']",
+          "targets": [],
+          "value": "found"
+        },
+        {
+          "id": "96ace03c-26d2-49d4-82cd-8dd544e05b87",
+          "comment": "None there yet (Add a Painting was not run first), so add one",
+          "command": "if",
+          "target": "${found} == 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2d78d918-830b-4ba1-97f8-228fd9d4b883",
+          "comment": "A number that is different every run, so names never clash",
+          "command": "executeScript",
+          "target": "return String(Date.now()).slice(-8);",
+          "targets": [],
+          "value": "stamp"
+        },
+        {
+          "id": "aed835bb-eeae-40df-8312-3ebc987604f1",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/addPainting.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c0a84092-bb20-48ea-b9e6-33669ec33b6d",
+          "comment": "",
+          "command": "click",
+          "target": "name=title",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "176c5382-c12f-484a-8105-8f09cbd4935c",
+          "comment": "Fill in title (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('title')[0].value = 'Selenium Test ' + ${stamp};",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fdd1913f-3883-4a62-842e-beeb89cace5a",
+          "comment": "Fill in artistName (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('artistName')[0].value = 'Vincent Van Gogh';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e1f0ef3f-5587-41b6-b8ef-a53035731c5e",
+          "comment": "",
+          "command": "click",
+          "target": "name=year",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5f389372-7372-4aef-b109-cd5e11f9d4c9",
+          "comment": "Fill in year (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('year')[0].value = '1889';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63d77dc4-2fea-49f5-bceb-9f138b44241b",
+          "comment": "Put a real .jpg named seleniumtest${stamp}.jpg in the upload box (the IDE cannot use the file picker)",
+          "command": "executeAsyncScript",
+          "target": "var stamp = ${stamp}; return fetch('images/art/works/square-medium/001050.jpg').then(function (r) { return r.blob(); }).then(function (picture) { var files = new DataTransfer(); files.items.add(new File([picture], 'seleniumtest' + stamp + '.jpg', {type: 'image/jpeg'})); document.getElementsByName('imageFile')[0].files = files.files; return true; });",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5283b544-cee7-4d49-a490-dceb6fdc377b",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"add\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9ee82b8b-9d32-4667-bb74-89c876b02575",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The new painting was added.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "4bbbc314-0c7f-4b5c-8b06-6062f9c64ca7",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c6ca51db-91e9-4e99-a176-fb40ce299e18",
+          "comment": "Search for the test painting",
+          "command": "open",
+          "target": "/artwork/artMain.php?field=title&q=Selenium%20Test",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cfe34b3b-33d5-438c-9ebf-eb33bea3db0f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=.cards .card",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "b23c108e-53a8-48f2-ae9a-84ccc8e8c528",
+          "comment": "Click Edit on the test painting",
+          "command": "click",
+          "target": "xpath=(//div[contains(@class,'admin-buttons')]/a[starts-with(@href,'editPainting.php')])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "221acaf8-9e94-433e-b79c-b9481b770477",
+          "comment": "The edit form, filled in",
+          "command": "waitForElementPresent",
+          "target": "css=input.readonly",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "42757ed4-1f97-4e01-899d-aeabd312fbf4",
+          "comment": "The painting ID cannot be changed",
+          "command": "verifyNotEditable",
+          "target": "css=input.readonly",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "15b6166c-3508-4985-8598-45580a08ef60",
+          "comment": "",
+          "command": "click",
+          "target": "name=medium",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8627c980-2fb1-4480-a889-e6dd0f31bf37",
+          "comment": "Fill in medium (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('medium')[0].value = 'Selenium on canvas';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "80c29e63-9ab3-49a8-8473-582c47bf843e",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"save\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ad765780-879e-411f-adb1-12d90464a39e",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The changes to this painting were saved.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "747d5f63-10fd-44e1-b68d-296ba1fbcfc3",
+          "comment": "The new medium shows",
+          "command": "verifyElementPresent",
+          "target": "xpath=//tr[td[1][normalize-space(.)='Medium']]/td[2][normalize-space(.)='Selenium on canvas']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "291d2819-9a7a-469c-ad87-1067cb9000ce",
+      "name": "TC-08 Delete a Painting",
+      "commands": [
+        {
+          "id": "9cd496b5-2fe1-461b-a652-d766a2733e41",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d0327351-86af-4f73-ad33-44bd95b1cd47",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f6ffe65e-4161-4e31-b18c-7aa2a3abd16d",
+          "comment": "Log in as user1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9307e7e8-9161-4b04-b00a-469c9d3043f7",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "00e31272-ca34-4eab-b1e1-36c40ebe6d97",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9cbeeace-07cd-4940-aa7f-7a63a61f7d69",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2cba1424-077c-44f6-b510-8be9eb4e1c8d",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a782cb36-c443-4c93-a81a-8db5ed641fbd",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b986aa68-adce-4ae2-8764-2981478d4654",
+          "comment": "Tab bar says Logged in as user1 (admin)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "7e07ccbb-9391-4f1b-b258-1f324a3ca23f",
+          "comment": "Find a test painting",
+          "command": "open",
+          "target": "/artwork/artMain.php?field=title&q=Selenium%20Test",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0d93f32f-2b7b-4abe-aaec-3886cc4ac193",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "xpath=//div[contains(@class,'cards')]//input[@value='Delete']",
+          "targets": [],
+          "value": "found"
+        },
+        {
+          "id": "b2850e3d-cba3-44ac-b907-15dd89928ed8",
+          "comment": "None there yet (Add a Painting was not run first), so add one",
+          "command": "if",
+          "target": "${found} == 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2caa99f6-6406-459e-b673-35e30957ba0e",
+          "comment": "A number that is different every run, so names never clash",
+          "command": "executeScript",
+          "target": "return String(Date.now()).slice(-8);",
+          "targets": [],
+          "value": "stamp"
+        },
+        {
+          "id": "4d98e0bd-0371-4d41-9a7a-9bd9f75697be",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/addPainting.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4f731db4-0e43-4a2c-9379-8bf1d1240321",
+          "comment": "",
+          "command": "click",
+          "target": "name=title",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cd2a16e1-4aac-400f-aae4-d37ab10929c7",
+          "comment": "Fill in title (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('title')[0].value = 'Selenium Test ' + ${stamp};",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b042ad9d-5ef3-4185-89a5-a2dd33ceb870",
+          "comment": "Fill in artistName (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('artistName')[0].value = 'Vincent Van Gogh';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ea59f425-b9b6-49df-b80f-b5020373f828",
+          "comment": "",
+          "command": "click",
+          "target": "name=year",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0a90cd2e-80fd-4fd0-b684-a0fad0ac71f0",
+          "comment": "Fill in year (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('year')[0].value = '1889';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "477a4865-9092-4553-94fd-9ecbad6cae05",
+          "comment": "Put a real .jpg named seleniumtest${stamp}.jpg in the upload box (the IDE cannot use the file picker)",
+          "command": "executeAsyncScript",
+          "target": "var stamp = ${stamp}; return fetch('images/art/works/square-medium/001050.jpg').then(function (r) { return r.blob(); }).then(function (picture) { var files = new DataTransfer(); files.items.add(new File([picture], 'seleniumtest' + stamp + '.jpg', {type: 'image/jpeg'})); document.getElementsByName('imageFile')[0].files = files.files; return true; });",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "387a21d3-b7f9-44c7-97d2-e45972387138",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"add\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fa75c0b7-520e-4c7a-9eb1-1ec1b2bf08a5",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The new painting was added.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "d3b9fcf0-88c8-4fec-85a6-ec93d1510665",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4d9e16b2-37a3-448c-b5e8-21a33e8e6311",
+          "comment": "Search for the test painting",
+          "command": "open",
+          "target": "/artwork/artMain.php?field=title&q=Selenium%20Test",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4bd0d892-6c85-418b-a693-f664adccd3a2",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=.cards .card",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "c973f05a-2724-4189-ab22-3ed95cd21dfb",
+          "comment": "How many test paintings there are",
+          "command": "storeXpathCount",
+          "target": "xpath=//div[contains(@class,'cards')]//input[@value='Delete']",
+          "targets": [],
+          "value": "before"
+        },
+        {
+          "id": "3d6e5541-80a1-4ed4-a605-6579534eb13e",
+          "comment": "",
+          "command": "chooseCancelOnNextConfirmation",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "15b13562-0d57-4fce-b403-3f6ec93cd5f4",
+          "comment": "Click Delete, then Cancel in the popup",
+          "command": "click",
+          "target": "xpath=(//div[contains(@class,'cards')]//input[@value='Delete'])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5c6dd379-3108-45e8-b4fc-f1bb07a37cec",
+          "comment": "",
+          "command": "assertConfirmation",
+          "target": "Delete this painting and everything related to it?",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6bbc462e-dc6f-4650-8d40-965f7ece19da",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "xpath=//div[contains(@class,'cards')]//input[@value='Delete']",
+          "targets": [],
+          "value": "after"
+        },
+        {
+          "id": "f7011aa0-cd9e-4c06-8971-8edf0d951df2",
+          "comment": "Cancel kept the painting",
+          "command": "verify",
+          "target": "after",
+          "targets": [],
+          "value": "${before}"
+        },
+        {
+          "id": "6e5e9bed-0161-46b6-9b31-3c27eafd4f87",
+          "comment": "",
+          "command": "chooseOkOnNextConfirmation",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cccb1bd4-66de-425f-832e-b6f7baad0c4c",
+          "comment": "Click Delete again, then OK",
+          "command": "click",
+          "target": "xpath=(//div[contains(@class,'cards')]//input[@value='Delete'])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "61497c6d-8d4a-4229-9473-5c4082b6943a",
+          "comment": "The painting was deleted",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'were deleted.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "2234e1a6-c837-4683-907c-283a4f19e788",
+          "comment": "One less than before",
+          "command": "executeScript",
+          "target": "return String(${before} - 1);",
+          "targets": [],
+          "value": "left"
+        },
+        {
+          "id": "b10f5ab3-5454-44d7-8700-93a04abcbb7a",
+          "comment": "Search again",
+          "command": "open",
+          "target": "/artwork/artMain.php?field=title&q=Selenium%20Test",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f86a173e-a960-4576-99b2-a39e93ea2638",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "xpath=//div[contains(@class,'cards')]//input[@value='Delete']",
+          "targets": [],
+          "value": "now"
+        },
+        {
+          "id": "6ef8144c-1352-41d1-9c35-468b26a95882",
+          "comment": "The deleted painting is gone",
+          "command": "verify",
+          "target": "now",
+          "targets": [],
+          "value": "${left}"
+        }
+      ]
+    },
+    {
+      "id": "86258354-81ed-45e2-b971-af11d30d9d7d",
+      "name": "TC-09 Form Checks in the Browser and on the Server",
+      "commands": [
+        {
+          "id": "4f4e398b-ac9e-4678-bdcd-67ab06d82f8a",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ec31051e-3a5c-45f2-a372-628326edbd39",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "408756b4-da78-40c8-8811-eaf2a37f9ed8",
+          "comment": "Log in as user1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d654e508-ca69-4115-af2a-36cab1d30318",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e8ec1be3-10ed-4362-ac5e-7000874a61ba",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "276aecda-c27a-4732-8544-163054188494",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e0929ade-f754-416f-a03e-0aa5b1263d25",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eae33e0c-060b-454f-afad-639f796eaf39",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "af64f276-f248-4fe6-94b5-da7113f8fbe3",
+          "comment": "Tab bar says Logged in as user1 (admin)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "2674568d-da07-48e8-bf69-0442ec6091a5",
+          "comment": "A year in the future is not allowed",
+          "command": "open",
+          "target": "/artwork/addPainting.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e5652cc4-4fd3-4d59-8ce4-f1306c4a23e1",
+          "comment": "This year",
+          "command": "executeScript",
+          "target": "return new Date().getFullYear();",
+          "targets": [],
+          "value": "thisYear"
+        },
+        {
+          "id": "ae59db32-67c3-4f9a-ac92-606b795ccee5",
+          "comment": "Next year",
+          "command": "executeScript",
+          "target": "return new Date().getFullYear() + 1;",
+          "targets": [],
+          "value": "nextYear"
+        },
+        {
+          "id": "d06cf17a-72db-4642-9b17-b9cb2d8dd6c2",
+          "comment": "",
+          "command": "click",
+          "target": "name=year",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e3a57b2f-1df3-47d5-8a3e-8ddc00c2b274",
+          "comment": "Fill in next year",
+          "command": "executeScript",
+          "target": "document.getElementsByName('year')[0].value = ${nextYear};",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4abdc61f-e72d-46ab-ac8f-b258534874e3",
+          "comment": "Click ADD: formCheck.js stops the form in the browser (task 7a)",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"add\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "06bdf4cf-4a64-49b7-b6cf-53e3442994fb",
+          "comment": "Read the red note under the year box",
+          "command": "executeScript",
+          "target": "var input = document.getElementsByName('year')[0]; var field = input.closest('.field') || input.parentNode; var note = field.querySelector('.field-error'); return note ? note.textContent : '';",
+          "targets": [],
+          "value": "error"
+        },
+        {
+          "id": "6e0ed2a7-653f-4185-9c1b-218c9e366fee",
+          "comment": "",
+          "command": "verify",
+          "target": "error",
+          "targets": [],
+          "value": "The year cannot be after ${thisYear}."
+        },
+        {
+          "id": "d6a6928d-3600-4cd8-9e22-78a85d7bfe82",
+          "comment": "Now send the same form straight to PHP, so formCheck.js cannot stop it (task 7b)",
+          "command": "executeScript",
+          "target": "var form = document.getElementsByName('title')[0].form; var extra = document.createElement('input'); extra.type = 'hidden'; extra.name = 'add'; extra.value = 'ADD'; form.appendChild(extra); HTMLFormElement.prototype.submit.call(form);",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "048c62d7-6dd6-42b6-ac9b-4bbc0bc8eda6",
+          "comment": "The server sends back a red error box",
+          "command": "waitForElementPresent",
+          "target": "css=.ui.negative.message",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "8d0d5b37-08ac-428c-842f-c89e3fb9b646",
+          "comment": "The server checked the year too",
+          "command": "verifyElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The year cannot be after ${thisYear}.')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "b15d2a26-9df7-4906-803b-646f60384ec4",
+      "name": "TC-10 Add an Artist",
+      "commands": [
+        {
+          "id": "956da57f-2447-49d2-9b60-43c460c09a0b",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6daa3ba6-dcdf-4a0d-aeb6-deb9ff6c6bd5",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "660d4900-4d90-404a-a859-97f5387d825e",
+          "comment": "Log in as user1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69fce74e-2281-4830-a410-d2d5d2a88ffe",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dd4bc760-328c-4c0d-8dff-35fb98af4b80",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "577a023f-0307-4638-8eb8-401b9d6e9c15",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5e1ffbd5-783a-4a26-85c2-11fadf73ee94",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1acb57e5-d1b4-4cf6-9d86-290f321a7f59",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aa4e464c-a338-4b34-a0d9-f49c63f4b938",
+          "comment": "Tab bar says Logged in as user1 (admin)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "4d8e50ad-ac89-450e-9303-829c9a4bc16d",
+          "comment": "Remove the test artist if an earlier run left it",
+          "command": "open",
+          "target": "/artwork/artistPaintings.php?artist=Zz%20Seleniumtest",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6ba64e49-7d05-4eaa-afda-080c678ac26e",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "xpath=//input[@name=\"deleteArtist\"]",
+          "targets": [],
+          "value": "found"
+        },
+        {
+          "id": "513c4070-e2cb-4f18-8019-1b8fc62d8a44",
+          "comment": "",
+          "command": "if",
+          "target": "${found} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3b25c768-0778-4361-82f9-43e3821f0e75",
+          "comment": "",
+          "command": "chooseOkOnNextConfirmation",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dba95926-fa2a-4704-bc5a-98c7489b0051",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"][name=\"deleteArtist\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2381af3a-358a-4864-a2a8-77f7cd6a8a1f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The artist was deleted.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "9f433681-8a22-4d03-8967-978dfb360b8a",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "92268d7e-4b9f-4383-a0a0-5b1f837dd0c1",
+          "comment": "Add the artist Zz Seleniumtest",
+          "command": "open",
+          "target": "/artwork/addArtist.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7460d288-23d6-4e37-bc32-7f16a53fde3b",
+          "comment": "",
+          "command": "click",
+          "target": "name=firstName",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2cd164c0-9fc6-45b4-a47c-4de436b8ce3f",
+          "comment": "Fill in firstName (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('firstName')[0].value = 'Zz';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b423af68-e0f9-44a4-802e-845eac7dbdf1",
+          "comment": "",
+          "command": "click",
+          "target": "name=lastName",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1bb6dd52-7cc1-453a-9a05-ae796904e879",
+          "comment": "Fill in lastName (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('lastName')[0].value = 'Seleniumtest';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19c50508-3d9c-4f08-8875-bff7bf35aa4c",
+          "comment": "Fill in nationality (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('nationality')[0].value = 'France';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b0964e81-67c2-4584-894a-3b5845b0f876",
+          "comment": "",
+          "command": "click",
+          "target": "name=yearOfBirth",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "357ecf21-1c69-42ad-9f93-c8c2fe31c8e8",
+          "comment": "Fill in yearOfBirth (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('yearOfBirth')[0].value = '1900';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5f63c19f-a01a-4631-ba79-99778f2542d2",
+          "comment": "",
+          "command": "click",
+          "target": "name=yearOfDeath",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dd5519bc-8e27-4ae9-9ab1-a28c06a572eb",
+          "comment": "Fill in yearOfDeath (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('yearOfDeath')[0].value = '1950';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "639d72ae-d694-4c18-8e26-229338253406",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"addArtist\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "358d01c6-4820-4fad-9eab-7e6d38c4bb06",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The new artist was added.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "62b31564-f87c-4f38-8f96-16e2e363ab90",
+          "comment": "The new artist’s page opens",
+          "command": "verifyElementPresent",
+          "target": "xpath=//div[contains(@class,'segment')]//h2[normalize-space(.)='Zz Seleniumtest']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "2fc38945-1afe-4fdd-8844-f55eafc561ad",
+      "name": "TC-11 Edit an Artist",
+      "commands": [
+        {
+          "id": "ad6d1e63-b01a-4c74-a230-6b1607e43d84",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5bfe74cc-f6fd-40fd-9d90-2e8ba21e0c6e",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b08aa1e3-a215-4aeb-a3e7-bea4d32a0430",
+          "comment": "Log in as user1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dc0b662b-e5ff-43d5-a44e-a823c005a17a",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "61079fa4-7230-40ca-8eed-6684ae193b92",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0e936c06-fe96-4d2a-9711-f8732dcbbdec",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2f11c877-7f07-4f79-8f9d-ea66a01608ba",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "220c9455-5b8b-4957-937a-e8ce2a4aceea",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3e4e2122-89b3-46b9-ad3c-79dd8d49470d",
+          "comment": "Tab bar says Logged in as user1 (admin)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "c380c601-38b8-4b19-b7b2-b11e436e27ab",
+          "comment": "Find the test artist Zz Seleniumtest",
+          "command": "open",
+          "target": "/artwork/artistPaintings.php?artist=Zz%20Seleniumtest",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e37d89ac-d39e-4b0f-9169-de2bcbca983e",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "xpath=//a[starts-with(@href,'editArtist.php')]",
+          "targets": [],
+          "value": "found"
+        },
+        {
+          "id": "c5a817a9-53e0-4d76-8673-3f942f802f65",
+          "comment": "Not there yet (Add an Artist was not run first), so add it",
+          "command": "if",
+          "target": "${found} == 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "98e1ad0d-5d8f-4e0b-923d-6451d5ca8857",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/addArtist.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "01daf161-d456-42c9-92da-d70e95054169",
+          "comment": "",
+          "command": "click",
+          "target": "name=firstName",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1bb7ba4f-fa42-4e09-ae37-ebcf1e77fee3",
+          "comment": "Fill in firstName (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('firstName')[0].value = 'Zz';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6f8b8505-c00d-464d-b66c-4580475bd14a",
+          "comment": "",
+          "command": "click",
+          "target": "name=lastName",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4904565c-b0c0-49fb-9b46-f675795a36d3",
+          "comment": "Fill in lastName (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('lastName')[0].value = 'Seleniumtest';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "938f5fb1-4552-469f-bccd-953630152e5a",
+          "comment": "Fill in nationality (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('nationality')[0].value = 'France';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3c5e9078-5ed3-4d12-8c28-759a91aa80c3",
+          "comment": "",
+          "command": "click",
+          "target": "name=yearOfBirth",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6a8b1cd5-f70c-4261-8663-6f73191fc444",
+          "comment": "Fill in yearOfBirth (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('yearOfBirth')[0].value = '1900';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "501449ab-ab86-41e6-bb28-4f4a9fd4befe",
+          "comment": "",
+          "command": "click",
+          "target": "name=yearOfDeath",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f49a4752-4c43-4dfe-96fe-62fd8cb21828",
+          "comment": "Fill in yearOfDeath (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('yearOfDeath')[0].value = '1950';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3fd2c7a6-1baf-45ea-8dd3-775dec0f14a2",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"addArtist\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "37174cf3-68c1-4e6d-97b5-d582ab71e329",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The new artist was added.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "cba983d4-0e2c-487a-801c-5c35f73a9188",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8034a851-aa59-4544-8397-94dfd5dfee32",
+          "comment": "Open the test artist",
+          "command": "open",
+          "target": "/artwork/artistPaintings.php?artist=Zz%20Seleniumtest",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5795bc87-be59-4ea7-8845-faab6177e0ed",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a[href^=\"editArtist.php\"]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "40407b0b-0411-4f31-8147-1c5d1267aeb5",
+          "comment": "Click Edit artist",
+          "command": "click",
+          "target": "css=a[href^=\"editArtist.php\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b1a7763f-8430-4a55-bf7e-43a0b42bdca2",
+          "comment": "The edit form, filled in",
+          "command": "waitForElementPresent",
+          "target": "css=input.readonly",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "b631dde0-48f0-425a-b003-4f0062df7b73",
+          "comment": "It has the artist’s name",
+          "command": "verifyValue",
+          "target": "name=lastName",
+          "targets": [],
+          "value": "Seleniumtest"
+        },
+        {
+          "id": "e35b0595-ef84-44ce-80ba-a66183b8a74c",
+          "comment": "A number that is different every run, so names never clash",
+          "command": "executeScript",
+          "target": "return String(Date.now()).slice(-8);",
+          "targets": [],
+          "value": "stamp"
+        },
+        {
+          "id": "47d6a9c0-c0d8-4cd5-a81d-ddcb63dabdc0",
+          "comment": "Change the nationality",
+          "command": "executeScript",
+          "target": "document.getElementsByName('nationality')[0].value = 'Mexico ' + ${stamp};",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8902c21c-da3d-4f6c-b2a3-687a79006a6a",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"save\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "32af4c39-1a31-4922-a1b6-15fa23a6b51a",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The changes to this artist were saved.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "c0c03fb1-942c-446a-b5b9-d762a7476e9e",
+          "comment": "The new nationality shows",
+          "command": "verifyElementPresent",
+          "target": "xpath=//*[contains(., 'Mexico ${stamp}')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "dad9de65-4427-41dd-b598-8980b52d9827",
+      "name": "TC-12 Delete an Artist",
+      "commands": [
+        {
+          "id": "e768631b-1348-43ca-8799-bbe4bb5f63d7",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2ac96eb7-21f0-49f6-a7c8-085d1be3ec43",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "41c7b65c-2d5e-4b92-9124-c586c802e3a0",
+          "comment": "Log in as user1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cd7e7046-3e9c-451a-adc2-db28d56fca12",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bcfd9543-e4e9-4e2f-b2dd-f010d6c3953c",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0421e382-3ff9-47c0-b2ce-5ce41a9bae72",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5b5460bf-cfd3-48dc-9f63-da3a4fd4ad0c",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5491ffa8-09f3-4ef9-9f54-29b5d4d81603",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "462be9fd-4da4-4036-9006-a65a042f1e00",
+          "comment": "Tab bar says Logged in as user1 (admin)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "90ae818e-3b64-425e-8131-c53f72e7deea",
+          "comment": "Find the test artist Zz Seleniumtest",
+          "command": "open",
+          "target": "/artwork/artistPaintings.php?artist=Zz%20Seleniumtest",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "be66e958-1b94-4c52-b911-7b84a493e051",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "xpath=//a[starts-with(@href,'editArtist.php')]",
+          "targets": [],
+          "value": "found"
+        },
+        {
+          "id": "2bb39b1e-1163-42e1-b52a-7a0b892d3810",
+          "comment": "Not there yet (Add an Artist was not run first), so add it",
+          "command": "if",
+          "target": "${found} == 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "25295972-f97c-45a6-b84e-6956540ef67e",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/addArtist.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6cb65854-634e-480a-a3f8-c4173c564f6f",
+          "comment": "",
+          "command": "click",
+          "target": "name=firstName",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d736a2f5-885e-42ae-981f-6c1bebd8180d",
+          "comment": "Fill in firstName (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('firstName')[0].value = 'Zz';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e723c7e9-ca43-4fcd-a4b2-b90c9de4dd1b",
+          "comment": "",
+          "command": "click",
+          "target": "name=lastName",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dbfb7139-d99c-411f-b4fe-9856749cf1c3",
+          "comment": "Fill in lastName (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('lastName')[0].value = 'Seleniumtest';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c22b7382-d474-46c8-b400-b6d881579196",
+          "comment": "Fill in nationality (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('nationality')[0].value = 'France';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3af495cc-f755-4222-95f0-ea70951ebe02",
+          "comment": "",
+          "command": "click",
+          "target": "name=yearOfBirth",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "402a7102-0ed7-447f-8084-14f242c66127",
+          "comment": "Fill in yearOfBirth (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('yearOfBirth')[0].value = '1900';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "24496df0-11e8-492c-82b1-beb0e4501168",
+          "comment": "",
+          "command": "click",
+          "target": "name=yearOfDeath",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "777023b6-94fc-431a-8d6b-840a7b60bb6b",
+          "comment": "Fill in yearOfDeath (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('yearOfDeath')[0].value = '1950';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "35f65f85-828f-4790-9fec-e74fdbe96bd9",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"addArtist\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e4a5e2d8-0ca5-4ae2-9f1a-4c4b680796ba",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The new artist was added.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "e0d76377-50e3-433d-9230-68c804f7f96a",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6696fc27-3f36-41eb-b70e-159a34cb0f86",
+          "comment": "Open the test artist",
+          "command": "open",
+          "target": "/artwork/artistPaintings.php?artist=Zz%20Seleniumtest",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "014b8f9a-0231-4513-b6cf-3e39ab9327e0",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a[href^=\"editArtist.php\"]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "f1a0e26e-7403-4803-9b89-70fa4ffa58ea",
+          "comment": "",
+          "command": "chooseCancelOnNextConfirmation",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "acb20fc3-1a72-41ea-8eae-a18f59c15c8a",
+          "comment": "Click Delete artist, then Cancel in the popup",
+          "command": "click",
+          "target": "css=input[type=\"submit\"][name=\"deleteArtist\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a57d27f6-d50e-4315-86dd-9e927875e7f9",
+          "comment": "",
+          "command": "assertConfirmation",
+          "target": "Delete this artist?",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4414e8c4-afef-426a-8d75-e1f27edfaee9",
+          "comment": "Cancel kept the artist",
+          "command": "verifyElementPresent",
+          "target": "xpath=//div[contains(@class,'segment')]//h2[normalize-space(.)='Zz Seleniumtest']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a0ad16f3-c527-4dc3-8924-ea368fb4f2ff",
+          "comment": "",
+          "command": "chooseOkOnNextConfirmation",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2e781890-c8f6-48d8-b707-5ae17d37fdaa",
+          "comment": "Click Delete artist again, then OK",
+          "command": "click",
+          "target": "css=input[type=\"submit\"][name=\"deleteArtist\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bbd88953-5d60-4b1c-ae01-ea9d77b8054b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The artist was deleted.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "6c655a4e-5acb-43e0-8102-107477def0a2",
+          "comment": "The artist is gone from the list",
+          "command": "verifyElementNotPresent",
+          "target": "xpath=//div[contains(@class,'link list')]//a[normalize-space(.)='Seleniumtest']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "88c8ac6e-1397-4703-b9ea-c7d064b0eb26",
+      "name": "TC-13 Find Artists",
+      "commands": [
+        {
+          "id": "b1e91c8b-6d6f-4187-9ae4-6818cdc1253b",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b16a0943-d6e0-489f-b8ca-4af617dc3678",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ad57d699-8f55-44b9-8a22-a20a95e92e18",
+          "comment": "The Artists page",
+          "command": "open",
+          "target": "/artwork/artistPaintings.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b3096027-e5c6-4832-95b6-60db341bd6ce",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "xpath=//div[contains(@class,'link') and contains(@class,'list')]//a",
+          "targets": [],
+          "value": "listed"
+        },
+        {
+          "id": "7e1ad229-5aa7-42a7-8300-084dfee391d8",
+          "comment": "The whole artist list shows (over 50 names, not just the first 30)",
+          "command": "executeScript",
+          "target": "return ${listed} > 50;",
+          "targets": [],
+          "value": "ok"
+        },
+        {
+          "id": "e0b39436-0da8-45a9-b587-4f7d3f7aacf8",
+          "comment": "",
+          "command": "verify",
+          "target": "ok",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "8f606902-a49b-4941-8cc2-7314d2b51c0e",
+          "comment": "Type Vincent Van Gogh in the find box",
+          "command": "executeScript",
+          "target": "document.getElementsByName('artist')[0].value = 'Vincent Van Gogh';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ef683814-9189-4203-9f8e-cfcfcfc8ce57",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[value=\"FIND ARTIST\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "365e36ed-c7ce-453a-93cf-c9fab63ed5f9",
+          "comment": "His page opens",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'segment')]//h2[normalize-space(.)='Vincent Van Gogh']",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "0d8b7770-38c8-470b-adf3-3f2ff713004f",
+          "comment": "with his paintings",
+          "command": "verifyElementPresent",
+          "target": "xpath=//div[contains(@class,'items')]//div[contains(@class,'item')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "84b2d4cd-cdbb-4be8-8c0e-1e2fc44d6d3f",
+      "name": "TC-14 Admin Page and Manage Users",
+      "commands": [
+        {
+          "id": "2296fa99-2d0f-49e5-84bb-05fe4700e2fc",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "46de5917-e37c-436f-a048-bc00ed02cbd2",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "576a37f9-b616-4731-a504-ae32faf8ae0b",
+          "comment": "Make a throwaway account to manage",
+          "command": "open",
+          "target": "/artwork/register.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4395a078-0135-4041-a943-fe05d320c078",
+          "comment": "A number that is different every run, so names never clash",
+          "command": "executeScript",
+          "target": "return String(Date.now()).slice(-8);",
+          "targets": [],
+          "value": "stamp"
+        },
+        {
+          "id": "9e45d717-9b7b-441e-9b15-60627f263cbb",
+          "comment": "The throwaway user ID",
+          "command": "executeScript",
+          "target": "return 'seleniumtest' + ${stamp};",
+          "targets": [],
+          "value": "user"
+        },
+        {
+          "id": "0bacffb0-acb9-48b2-b711-92ca25c6d899",
+          "comment": "",
+          "command": "click",
+          "target": "name=forename",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1a5e9c09-dab5-4ac6-8893-d9f2b07aa31d",
+          "comment": "Fill in forename (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('forename')[0].value = 'Selenium';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9c327bb-c1d2-4d70-be02-70bf89627ba3",
+          "comment": "",
+          "command": "click",
+          "target": "name=surname",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eb0cd3a1-b56b-4cce-a915-d23488a4d4be",
+          "comment": "Fill in surname (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('surname')[0].value = 'Tester';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f067fb0f-b753-43bb-8615-cc1973b19c41",
+          "comment": "",
+          "command": "click",
+          "target": "name=username",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d6b9b6b0-6864-4a24-8751-db844c46be19",
+          "comment": "Fill in username (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('username')[0].value = ${user};",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a58cbb3c-c1c4-4a3b-9cb8-44a76dd6155c",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b0c19158-c6eb-4fb4-add3-a0fdf516a36d",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'secret123';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "48ee8551-8bf0-4466-a25b-3934b10db2c1",
+          "comment": "",
+          "command": "click",
+          "target": "name=confirm",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c80eacb2-844f-47ad-9f35-2647f932ad76",
+          "comment": "Fill in confirm (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('confirm')[0].value = 'secret123';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ed1a2c51-c435-434c-9c8b-efaefe26576b",
+          "comment": "",
+          "command": "click",
+          "target": "css=[type=\"submit\"][name=\"register\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6e9e28a6-620f-4822-8ee1-9934aaee22ff",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'Welcome to the gallery!')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "38ff209c-a626-4806-bb7d-14052eb9beb7",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "da43e617-aafc-4e2d-86e9-bc63366083be",
+          "comment": "Log in as user1",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c5b6c107-a832-47cf-a19a-3ae72730ee75",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "728fd99d-fa41-44b5-9231-2d0710ff002c",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "190e3fa1-51ca-45c1-b235-dadffeeca220",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cc35fa89-f258-4c9c-99db-8105386e305c",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c72e6fc8-100b-4fce-9418-6ad8e8a7ef48",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "81a02a22-59a3-4aa8-b9c5-7e88b227e1ad",
+          "comment": "Tab bar says Logged in as user1 (admin)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "46d74503-7069-48e0-9cd5-40224541b640",
+          "comment": "The summary report",
+          "command": "open",
+          "target": "/artwork/admin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4c85c96d-eaec-4a70-b7d5-4011c26fb604",
+          "comment": "Paintings count on the admin page",
+          "command": "executeScript",
+          "target": "var rows = document.querySelectorAll('.ui.definition.table tr'); for (var i = 0; i < rows.length; i++) { var cells = rows[i].querySelectorAll('td'); if (cells.length == 2 && cells[0].textContent.trim().toLowerCase() == 'paintings') return cells[1].textContent.trim().split(' ')[0].replace(/[^0-9]/g, ''); } return 'not found';",
+          "targets": [],
+          "value": "adminPaintings"
+        },
+        {
+          "id": "493c32bc-6a77-41f7-8538-84f3b311b699",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/artMain.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d78be732-4211-426a-928b-cfa3f4245485",
+          "comment": "Total on the Artworks page",
+          "command": "executeScript",
+          "target": "return String(document.querySelector('.page-status').textContent.match(/\\d+/g).map(Number)[2]);",
+          "targets": [],
+          "value": "artworkPaintings"
+        },
+        {
+          "id": "b634e7f3-6be7-4c58-84ab-18e6794c8667",
+          "comment": "The report count is right",
+          "command": "verify",
+          "target": "artworkPaintings",
+          "targets": [],
+          "value": "${adminPaintings}"
+        },
+        {
+          "id": "277bdf10-2635-4fdc-a3ab-1feed556703c",
+          "comment": "Manage users",
+          "command": "open",
+          "target": "/artwork/admin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4f993f7a-b0b8-471e-8c00-451cb7c6ec00",
+          "comment": "Make the new account an admin",
+          "command": "click",
+          "target": "xpath=//table[contains(@class,'user-table')]//tr[td[1][normalize-space(.)='${user}']]//button[@value='makeAdmin']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aef5013b-27f4-4693-8f91-59982b790253",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), \"The user's role was changed.\")]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "de9c1524-3cd5-4a04-9d48-a4e5fac96787",
+          "comment": "Its role is Admin now",
+          "command": "verifyElementPresent",
+          "target": "xpath=//table[contains(@class,'user-table')]//tr[td[1][normalize-space(.)='${user}']]/td[4][normalize-space(.)='Admin']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a7c15bca-77ea-482b-88fb-0d37fbd8ad4d",
+          "comment": "Make it a normal user again",
+          "command": "click",
+          "target": "xpath=//table[contains(@class,'user-table')]//tr[td[1][normalize-space(.)='${user}']]//button[@value='makeUser']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3764384a-963b-4ce3-a131-05655542ffb1",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), \"The user's role was changed.\")]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "0ffae4ac-6fd8-44ba-b9c9-d367a56b634d",
+          "comment": "Its role is User again",
+          "command": "verifyElementPresent",
+          "target": "xpath=//table[contains(@class,'user-table')]//tr[td[1][normalize-space(.)='${user}']]/td[4][normalize-space(.)='User']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dbc7728c-8430-48c8-aff9-6e9868f94399",
+          "comment": "",
+          "command": "chooseOkOnNextConfirmation",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f2a60b31-f78f-43d9-a228-63e1267666fa",
+          "comment": "Delete the account and click OK",
+          "command": "click",
+          "target": "xpath=//table[contains(@class,'user-table')]//tr[td[1][normalize-space(.)='${user}']]//button[@value='delete']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fae75e05-0b2a-4ca1-af13-d2dc4f3038f1",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The account was deleted.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "1db532fb-8347-4f63-a64a-7380e52984f1",
+          "comment": "It is gone from the table",
+          "command": "verifyElementNotPresent",
+          "target": "xpath=//table[contains(@class,'user-table')]//tr[td[1][normalize-space(.)='${user}']]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "c110872b-275b-4a52-8b71-1d7212e8be5a",
+      "name": "TC-15 Galleries and Genres",
+      "commands": [
+        {
+          "id": "b7f0bc41-a40e-40bf-bdb2-3632366ff5a2",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "882d681d-499a-434a-8d61-07d6f175a328",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "90108b32-d855-4037-bad7-36012a092447",
+          "comment": "The Galleries page",
+          "command": "open",
+          "target": "/artwork/galleryPaintings.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4682ae24-a5a6-4793-866c-7acacb2ce8b9",
+          "comment": "Pick Musée d'Orsay",
+          "command": "executeScript",
+          "target": "var box = document.getElementsByName('gallery')[0]; var o = Array.prototype.filter.call(box.options, function (o) { return o.text.indexOf('Orsay') > -1; })[0]; box.value = o.value; return o.value;",
+          "targets": [],
+          "value": "galleryId"
+        },
+        {
+          "id": "6b487986-b1a6-4f2f-bf38-1d03695bb087",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[value=\"Submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fcd93533-6aa5-4376-9f41-e0610c37c73c",
+          "comment": "Its paintings show",
+          "command": "waitForElementPresent",
+          "target": "css=.cards a.card",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "a054b625-9b71-4e78-a8f9-404b2d97838f",
+          "comment": "The Genres page",
+          "command": "open",
+          "target": "/artwork/genreList.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3b27fcef-08d2-453a-93cf-a031b8be8ca4",
+          "comment": "A card for each genre",
+          "command": "waitForElementPresent",
+          "target": "css=.ui.fluid.card",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "341cf84b-3344-4e0f-9ff0-e48df751c9e3",
+          "comment": "Click the first genre",
+          "command": "executeScript",
+          "target": "var card = document.querySelector('.ui.fluid.card'); sessionStorage.setItem('genre', card.querySelector('.extra').textContent.trim()); card.querySelector('a[href^=\"genreDetail.php\"]').click();",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f61649a1-b1e7-45fa-a3ad-9726ee6b3cf6",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=a.primary.button",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "5cd24802-f968-47e7-b531-2e0a0d0cb7ee",
+          "comment": "The genre page shows its name",
+          "command": "executeScript",
+          "target": "var name = sessionStorage.getItem('genre'); return Array.prototype.some.call(document.querySelectorAll('h1'), function (h) { return h.textContent.trim() == name; });",
+          "targets": [],
+          "value": "ok"
+        },
+        {
+          "id": "b6b6099c-23b3-4bba-8309-c8896a2ecf7f",
+          "comment": "",
+          "command": "verify",
+          "target": "ok",
+          "targets": [],
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "id": "0b12b6d3-fa8d-48f6-9971-cf440676acc5",
+      "name": "TC-16 Phone and Tablet",
+      "commands": [
+        {
+          "id": "066bbbc0-043c-4985-a211-cd3d5c785dc5",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f7d344f6-b9f1-46b6-a5cc-c7e31bb59960",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2e697c00-d9d7-4c23-a809-4dcf584919a9",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/artMain.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "799b9af3-5cfb-47a6-9d4b-5125a893b4e1",
+          "comment": "Show the page in a 390 px wide frame, the size of the screen, and wait for it to load",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (done) { document.body.innerHTML = '<iframe id=\"screen\" src=\"artMain.php\" style=\"width: 390px; height: 844px; border: 0\"></iframe>'; document.getElementById('screen').onload = function () { done(true); }; });",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "68389b1d-1733-4e49-a0ed-8e2316abffe6",
+          "comment": "Phone: one painting per row",
+          "command": "executeScript",
+          "target": "var page = document.getElementById('screen').contentDocument; var cards = page.querySelectorAll('.cards .card'); var top = cards[0].getBoundingClientRect().top; return String(Array.prototype.filter.call(cards, function (c) { return Math.abs(c.getBoundingClientRect().top - top) < 5; }).length);",
+          "targets": [],
+          "value": "perRow"
+        },
+        {
+          "id": "656b2bc7-5ced-43ee-9d3d-04dc23a9e5ff",
+          "comment": "",
+          "command": "verify",
+          "target": "perRow",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "4c2a7b2b-4591-422c-b801-646e98ea90d7",
+          "comment": "Phone: no sideways scrolling",
+          "command": "executeScript",
+          "target": "var page = document.getElementById('screen').contentDocument; return page.documentElement.scrollWidth <= page.documentElement.clientWidth;",
+          "targets": [],
+          "value": "ok"
+        },
+        {
+          "id": "75ecaba0-8e7d-48c2-b423-83f87ecb78d8",
+          "comment": "",
+          "command": "verify",
+          "target": "ok",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "2479f2b7-4cc6-4251-bb75-cc862f41f5ad",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/artMain.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "52ee8e0e-f7ba-49d5-8654-322d118f58c5",
+          "comment": "Show the page in a 820 px wide frame, the size of the screen, and wait for it to load",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (done) { document.body.innerHTML = '<iframe id=\"screen\" src=\"artMain.php\" style=\"width: 820px; height: 1180px; border: 0\"></iframe>'; document.getElementById('screen').onload = function () { done(true); }; });",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "774a3785-04ce-4bc4-9e56-691f90167719",
+          "comment": "Tablet: two paintings per row",
+          "command": "executeScript",
+          "target": "var page = document.getElementById('screen').contentDocument; var cards = page.querySelectorAll('.cards .card'); var top = cards[0].getBoundingClientRect().top; return String(Array.prototype.filter.call(cards, function (c) { return Math.abs(c.getBoundingClientRect().top - top) < 5; }).length);",
+          "targets": [],
+          "value": "perRow"
+        },
+        {
+          "id": "3b2c5d6d-5908-417b-9dff-7c779a975cd8",
+          "comment": "",
+          "command": "verify",
+          "target": "perRow",
+          "targets": [],
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "82d1be87-2a7c-4393-b99f-94553547321c",
+      "name": "TC-17 Clean Up Test Data",
+      "commands": [
+        {
+          "id": "d739f28c-b231-4bac-9c02-ed50058a35be",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "de76f77a-9e62-498c-98f0-576d93d27d7c",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1200x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "78356f80-c299-4831-b19b-ca622d896139",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/artLogin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aa9a3885-2d26-46bb-a9d5-e975caa4c5e1",
+          "comment": "",
+          "command": "click",
+          "target": "name=userId",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1ac1a220-11f4-4f2b-af89-2f9b99792335",
+          "comment": "Fill in userId (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('userId')[0].value = 'user1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "32b0f7d4-0d9c-479e-861f-f6c075b7583a",
+          "comment": "",
+          "command": "click",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "81a36901-d9d8-47a6-9757-7ffad7aa8b9e",
+          "comment": "Fill in password (used instead of type, which is broken in the Firefox extension)",
+          "command": "executeScript",
+          "target": "document.getElementsByName('password')[0].value = 'pass1';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8f4309fa-4bc7-4f56-a058-0ab2191d3b09",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "88321e00-8136-48e2-966d-f0c73389b9a0",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'pointing')]//*[contains(@class,'item')][starts-with(normalize-space(.), 'Logged in as user1 (admin)')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "0f3b0c8e-0a7b-4c26-900b-6f8b81477cfe",
+          "comment": "Remove test paintings left over from an earlier run",
+          "command": "open",
+          "target": "/artwork/artMain.php?field=title&q=Selenium%20Test",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5b3fd03d-d80e-4f80-9c51-3f1d8a2e3695",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'cards')]//input[@value='Delete']",
+          "targets": [],
+          "value": "left"
+        },
+        {
+          "id": "7bbb01e5-43c7-47ab-a141-b3378c3df356",
+          "comment": "",
+          "command": "while",
+          "target": "${left} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d44b1572-e63e-41be-836a-59fb361a6080",
+          "comment": "",
+          "command": "chooseOkOnNextConfirmation",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5c81dd91-07b0-4797-83fa-93750b044041",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//div[contains(@class,'cards')]//input[@value='Delete'])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e41f0278-13a8-46d6-8b84-b6625f7880b8",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'were deleted.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "4eb34e2f-74c1-45ab-8e17-a7307426d369",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/artMain.php?field=title&q=Selenium%20Test",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4c05c53f-da66-4ce4-a7b8-62f285552d9a",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'cards')]//input[@value='Delete']",
+          "targets": [],
+          "value": "left"
+        },
+        {
+          "id": "5b7fdf03-6c56-44a8-9f7f-85d3c0aa5876",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2c0fa6e6-4115-4edd-833e-aedbddfe51d2",
+          "comment": "Delete the seleniumtest accounts the tests made",
+          "command": "open",
+          "target": "/artwork/admin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6ce84bbd-7d5d-4bf0-b6e3-a7146026e77c",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "//table[contains(@class,'user-table')]//tr[td[1][starts-with(normalize-space(.),'seleniumtest')]]",
+          "targets": [],
+          "value": "left"
+        },
+        {
+          "id": "c9d8a229-f395-41c0-bf83-c160ffe78598",
+          "comment": "",
+          "command": "while",
+          "target": "${left} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f2406484-57d7-4e20-b4de-af68cce550d9",
+          "comment": "Read the user ID of the first test account in the table",
+          "command": "executeScript",
+          "target": "return document.evaluate(\"(//table[contains(@class,'user-table')]//tr[td[1][starts-with(normalize-space(.),'seleniumtest')]])[1]/td[1]\", document, null, 9, null).singleNodeValue.textContent.trim();",
+          "targets": [],
+          "value": "oldUser"
+        },
+        {
+          "id": "f47ff891-cb48-4409-affe-573610c95b65",
+          "comment": "",
+          "command": "chooseOkOnNextConfirmation",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "edf89278-82bd-4f76-8d30-860b89563f5e",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'user-table')]//tr[td[1][starts-with(normalize-space(.),'seleniumtest')]])[1]//button[@value='delete']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f4475558-545e-4e16-9af9-0560c2466ea2",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The account was deleted.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "585dc3ec-9689-40cd-b4c1-16bd76a5a6b3",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/admin.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2ec5c2f-26ea-47c5-8605-75068c5ca5c5",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "//table[contains(@class,'user-table')]//tr[td[1][starts-with(normalize-space(.),'seleniumtest')]]",
+          "targets": [],
+          "value": "left"
+        },
+        {
+          "id": "fd1dec6d-6b92-4335-9efd-d1f724de3e46",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a4674547-1918-44a8-a179-43c95410d453",
+          "comment": "",
+          "command": "open",
+          "target": "/artwork/artistPaintings.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f1a8fc65-719f-46bd-9c35-dbc1076b6d42",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'link list')]//a[starts-with(normalize-space(.),'Seleniumtest')]",
+          "targets": [],
+          "value": "left"
+        },
+        {
+          "id": "37987c08-a2f1-4d94-9241-bfae307f992c",
+          "comment": "",
+          "command": "while",
+          "target": "${left} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ca668ecb-c679-4fdf-9fa5-31a359cef392",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//div[contains(@class,'link list')]//a[starts-with(normalize-space(.),'Seleniumtest')])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1d8bbf4e-d66d-427f-8fec-a5716134d4af",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=input[type=\"submit\"][name=\"deleteArtist\"]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "2cf3a141-724c-4b23-b49c-cea13ce44dd8",
+          "comment": "",
+          "command": "chooseOkOnNextConfirmation",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dc37f324-9e5c-4842-8a83-6109a91a2c6d",
+          "comment": "",
+          "command": "click",
+          "target": "css=input[type=\"submit\"][name=\"deleteArtist\"]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "181f4d96-5429-4c39-8e8c-e282f86330ec",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[contains(@class,'message')][contains(normalize-space(.), 'The artist was deleted.')]",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "f44c2f2d-2b3f-4149-b72a-15b4b82c8a57",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'link list')]//a[starts-with(normalize-space(.),'Seleniumtest')]",
+          "targets": [],
+          "value": "left"
+        },
+        {
+          "id": "7b136023-38dd-4dc4-ba5c-3e22be320282",
+          "comment": "",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7a994f36-c5b3-47be-b138-07ef0111e85f",
+          "comment": "Start logged out",
+          "command": "open",
+          "target": "/artwork/logout.php",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "6a5c2cf1-afdf-45c0-bf3f-2b60ad740da1",
+      "name": "Art Gallery",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "96d8cbf4-3db6-491b-8896-2e9529fb1b27",
+        "d4e14bd1-3710-44d8-83d5-bfbb87b035ce",
+        "6a8e1723-0988-4361-a9d8-81f5b537cafc",
+        "9cf579f3-35f1-4406-a708-48b829bd7e46",
+        "9368f9d2-b3de-4779-9a3b-e7546a27e22a",
+        "8466c03c-08bf-465f-a970-8d9932bbd8fd",
+        "2b0714c6-e186-42e7-aabd-a0b548f3a0d6",
+        "291d2819-9a7a-469c-ad87-1067cb9000ce",
+        "86258354-81ed-45e2-b971-af11d30d9d7d",
+        "b15d2a26-9df7-4906-803b-646f60384ec4",
+        "2fc38945-1afe-4fdd-8844-f55eafc561ad",
+        "dad9de65-4427-41dd-b598-8980b52d9827",
+        "88c8ac6e-1397-4703-b9ea-c7d064b0eb26",
+        "84b2d4cd-cdbb-4be8-8c0e-1e2fc44d6d3f",
+        "c110872b-275b-4a52-8b71-1d7212e8be5a",
+        "0b12b6d3-fa8d-48f6-9971-cf440676acc5",
+        "82d1be87-2a7c-4393-b99f-94553547321c"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost/"
+  ],
+  "plugins": []
+}

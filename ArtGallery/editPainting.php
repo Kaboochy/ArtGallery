@@ -240,7 +240,7 @@ if ($painting) {
                   <input type="text" name="museumLink" maxlength="255" data-check="url" placeholder="https://www.museum.org/..." value="<?php echo htmlspecialchars($museumLink); ?>">
                </div>
                <div class="field">
-                  <label>Replace the picture (.jpg, at most 2 MB)</label>
+                  <label>Replace the picture (.jpg, at most 10 MB)</label>
                   <input type="hidden" name="MAX_FILE_SIZE" value="<?php echo MAX_UPLOAD_BYTES; ?>">
                   <input type="file" name="imageFile" accept=".jpg,.jpeg,image/jpeg" data-check="jpg">
                   <small>Leave this empty to keep the picture shown above.</small>

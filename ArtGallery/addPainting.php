@@ -225,7 +225,7 @@ if (isset($_POST['add'])) {
                <?php outputComboBox('galleryName', $galleryName, 'Optional, for example National Gallery', galleryComboItems()); ?>
             </div>
             <div class="field">
-               <label>Upload a picture (.jpg, at most 2 MB)</label>
+               <label>Upload a picture (.jpg, at most 10 MB)</label>
                <input type="hidden" name="MAX_FILE_SIZE" value="<?php echo MAX_UPLOAD_BYTES; ?>">
                <input type="file" name="imageFile" accept=".jpg,.jpeg,image/jpeg" data-check="jpg">
                <small>Leave this empty if the picture is already in the images folder.</small>

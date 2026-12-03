@@ -326,6 +326,11 @@ h2.section-title:after {
    font-style: italic;
 }
 
+.artist-info .delete-artist-form {
+   display: inline-block;
+   margin: 0;
+}
+
 /*task 9: scraper*/
 
 .scrape-artist {
