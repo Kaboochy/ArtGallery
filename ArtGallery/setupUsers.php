@@ -43,6 +43,9 @@ foreach ($newColumns as $column => $type)
     $pdo->query("ALTER TABLE Users ADD COLUMN $column $type");
 }
 
+//old tables had password VARCHAR(32), which cuts password_hash short so nobody can log in
+$pdo->query("ALTER TABLE Users MODIFY password VARCHAR(255) NOT NULL");
+
 add_user($pdo, 'Ryan', 'ONeil', 'ryano', 'ryano', 'admin');
 
 //the 4 task 4c users were staff accounts so they stay admins
@@ -69,6 +72,15 @@ function add_user($pdo, $fn, $sn, $un, $pw, $role)
     ':pw'   => $hash,
     ':role' => $role
   ]);
+
+  //old accounts have a cut off or old style hash, so reset the password if it no longer works
+  $stmt = $pdo->prepare('SELECT password FROM Users WHERE username=:un');
+  $stmt->execute([':un' => $un]);
+  if (!password_verify($pw, $stmt->fetchColumn()))
+  {
+    $stmt = $pdo->prepare('UPDATE Users SET password=:pw WHERE username=:un');
+    $stmt->execute([':pw' => $hash, ':un' => $un]);
+  }
 
   //accounts from the old version got the default role, this fixes it
   $stmt = $pdo->prepare("UPDATE Users SET role=:role WHERE username=:un AND role='user'");
