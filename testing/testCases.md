@@ -1,6 +1,6 @@
 # Art Gallery – Selenium Test Cases
 
-The Selenium IDE project **artGallery.side** has **17 short tests** in one suite, **Art Gallery**.
+The Selenium IDE project **artGallery.side** has **18 short tests** in one suite, **Art Gallery**.
 Each test shows that one major task of the site works, so the whole suite runs in a few minutes and is
 easy to follow in a presentation. A test only takes 10–40 steps.
 
@@ -18,13 +18,13 @@ The longer, detailed version (22 tests with every edge case, about 150 checks) i
 Notes:
 - Boxes are filled with `click` + `executeScript`, because `type` is broken in the Firefox extension (same as Task 4D).
 - Test data uses throwaway names: **Selenium Test …** paintings, **seleniumtest…** accounts and the artist **Zz Seleniumtest**.
-  TC-17 deletes anything left. Each run of TC-06 leaves one **seleniumtest….jpg** in `images/art/works/square-medium`
+  TC-18 deletes anything left. Each run of TC-06 leaves one **seleniumtest….jpg** in `images/art/works/square-medium`
   (the site can't delete picture files), so delete those before committing.
 - `<stamp>` in the steps is a number made during the test (the last 8 digits of the time), so names are new every run.
 
 ## Summary
 
-**Status** is from the last run in Firefox (all 17 passed).
+**Status** is from the last run in Firefox (all 18 passed).
 
 | ID | Test | Shows | Status |
 |---|---|---|---|
@@ -36,15 +36,16 @@ Notes:
 | TC-06 | Add a Painting | An admin adds a new painting with an uploaded picture. | ✅ |
 | TC-07 | Edit a Painting | An admin edits a painting. Uses the painting from TC-06, or adds one first if it is not there. | ✅ |
 | TC-08 | Delete a Painting | An admin deletes a painting, with Cancel and then OK in the popup. Uses the painting from TC-06, or adds one first. | ✅ |
-| TC-09 | Form Checks in the Browser and on the Server | The forms are checked twice: by formCheck.js in the browser (task 7a) and again by the PHP page (task 7b). | ✅ |
+| TC-09 | Artwork Form Checks in the Browser and on the Server | The Add Artwork form is checked twice: by formCheck.js in the browser (task 7a) and again by the PHP page (task 7b). | ✅ |
 | TC-10 | Add an Artist | An admin adds a new artist. | ✅ |
 | TC-11 | Edit an Artist | An admin edits an artist. Uses the artist from TC-10, or adds it first. | ✅ |
 | TC-12 | Delete an Artist | An admin deletes an artist, with Cancel and then OK in the popup. Uses the artist from TC-10, or adds it first. | ✅ |
-| TC-13 | Find Artists | Anyone can see the full artist list and find an artist. | ✅ |
-| TC-14 | Admin Page and Manage Users | The admin page: the summary report is right, and an admin can change a user’s role and delete an account. | ✅ |
-| TC-15 | Galleries and Genres | The Galleries and Genres pages. | ✅ |
-| TC-16 | Phone and Tablet | The site works on a phone and a tablet (task 5). | ✅ |
-| TC-17 | Clean Up Test Data | Removes any test data that is still there (test paintings, seleniumtest accounts, Zz Seleniumtest artists). Runs last. | ✅ |
+| TC-13 | Artist Form Checks in the Browser and on the Server | Wrong artist input is refused: in the browser by formCheck.js (task 7a) and on the server by addArtist.php and editArtist.php (task 7b). | ✅ |
+| TC-14 | Find Artists | Anyone can see the full artist list and find an artist. | ✅ |
+| TC-15 | Admin Page and Manage Users | The admin page: the summary report is right, and an admin can change a user’s role and delete an account. | ✅ |
+| TC-16 | Galleries and Genres | The Galleries and Genres pages. | ✅ |
+| TC-17 | Phone and Tablet | The site works on a phone and a tablet (task 5). | ✅ |
+| TC-18 | Clean Up Test Data | Removes any test data that is still there (test paintings, seleniumtest accounts, Zz Seleniumtest artists). Runs last. | ✅ |
 
 ---
 
@@ -269,7 +270,7 @@ An admin deletes a painting, with Cancel and then OK in the popup. Uses the pain
 
 ---
 
-## TC-09 Form Checks in the Browser and on the Server
+## TC-09 Artwork Form Checks in the Browser and on the Server
 
 The forms are checked twice: by formCheck.js in the browser (task 7a) and again by the PHP page (task 7b).
 
@@ -374,7 +375,56 @@ An admin deletes an artist, with Cancel and then OK in the popup. Uses the artis
 
 ---
 
-## TC-13 Find Artists
+## TC-13 Artist Form Checks in the Browser and on the Server
+
+Wrong input on the Add Artist and Edit Artist forms is refused with the right message: in the browser by formCheck.js (task 7a) and again on the server by addArtist.php and editArtist.php (task 7b).
+
+- **Runs as:** user1 (admin)
+
+**Steps**
+
+1. Open `logout.php` – Start logged out
+2. Set the browser window to 1200 × 900 px
+3. Log in as **user1** (password `pass1`) and wait for the tab bar to say “Logged in as user1 (admin)”
+4. Open `addArtist.php` – Death before birth: formCheck.js stops it in the browser (task 7a)
+5. Save `stamp`: a number that is different every run, so names never clash
+6. Type “Seleniumtest<stamp>” in the **Last name** box
+7. Type “1954” in the **Year of birth** box
+8. Type “1907” in the **Year of death** box (a year of death before the year of birth)
+9. Click **ADD ARTIST**
+10. Check: Read the red note under the year of death box → `error` should be “This cannot be before the year of birth (1954).”
+11. Send the same form straight to the PHP page, so formCheck.js cannot stop it (task 7b)
+12. Wait for the red error box
+13. Check the message “The year of death cannot be before the year of birth.” shows – the server checked the years too
+14. Open `addArtist.php` – Last name missing (server check)
+15. Type “Frida” in the **First name** box
+16. Send the form with no last name straight to the PHP page
+17. Wait for the red error box
+18. Check the message “Please enter a last name (for one-name artists like Rembrandt, put it here).” shows
+19. Open `addArtist.php` – Year of birth in the future (server check)
+20. Save `thisYear`: this year, and `nextYear`: next year
+21. Type “Seleniumtest<stamp>” in the **Last name** box
+22. Type “<nextYear>” in the **Year of birth** box
+23. Send the form straight to the PHP page
+24. Wait for the red error box
+25. Check the message “The year of birth cannot be after <thisYear>.” shows
+26. Open `addArtist.php` – An artist who is already there
+27. Type “Vincent” in the **First name** box and “Van Gogh” in the **Last name** box
+28. Click **ADD ARTIST**
+29. Wait for the red error box
+30. Check the message “…is already in the artists list.” shows – the same artist cannot be added twice
+31. Open `artistPaintings.php?artist=Zz%20Seleniumtest` – Find the test artist (add it first if it is not there)
+32. Click **Edit artist** – Edit form: rename the test artist to an artist who is already there
+33. Type “Vincent” in the **First name** box and “Van Gogh” in the **Last name** box
+34. Send the edit form straight to the PHP page
+35. Wait for the red error box
+36. Check the message “…is already another artist in the list.” shows – two artists cannot have the same name
+
+**Expected:** Browser: the red note “This cannot be before the year of birth (1954).” Server: “The year of death cannot be before the year of birth.”, “Please enter a last name…”, “The year of birth cannot be after <this year>.”, “Vincent Van Gogh is already in the artists list.” and, on the Edit form, “…is already another artist in the list.” Nothing is saved.
+
+---
+
+## TC-14 Find Artists
 
 Anyone can see the full artist list and find an artist.
 
@@ -396,7 +446,7 @@ Anyone can see the full artist list and find an artist.
 
 ---
 
-## TC-14 Admin Page and Manage Users
+## TC-15 Admin Page and Manage Users
 
 The admin page: the summary report is right, and an admin can change a user’s role and delete an account.
 
@@ -437,7 +487,7 @@ The admin page: the summary report is right, and an admin can change a user’s 
 
 ---
 
-## TC-15 Galleries and Genres
+## TC-16 Galleries and Genres
 
 The Galleries and Genres pages.
 
@@ -461,7 +511,7 @@ The Galleries and Genres pages.
 
 ---
 
-## TC-16 Phone and Tablet
+## TC-17 Phone and Tablet
 
 The site works on a phone and a tablet (task 5).
 
@@ -483,7 +533,7 @@ The site works on a phone and a tablet (task 5).
 
 ---
 
-## TC-17 Clean Up Test Data
+## TC-18 Clean Up Test Data
 
 Removes any test data that is still there (test paintings, seleniumtest accounts, Zz Seleniumtest artists). Runs last.
 
